@@ -72,4 +72,35 @@ class FunListTest {
         assertEquals("(1 2 3)", source.sort().toString());
         assertEquals("(3 1 2)", source.toString());
     }
+
+    @Test
+    void appendWithEmptyShouldReturnOriginal() {
+        FunList list = new Cons(1, new Cons(2));
+        FunList empty = Empty.instance();
+
+        assertSame(list, list.append(empty));
+        assertSame(list, empty.append(list));
+    }
+
+    @Test
+    void insertInOrderAtBeginning() {
+        FunList list = new Cons(2, new Cons(4));
+        FunList result = list.insertInOrder(1);
+
+        assertEquals("(1 2 4)", result.toString());
+    }
+
+    @Test
+    void insertInOrderAtMiddleOrEnd() {
+        FunList list = new Cons(2, new Cons(4));
+
+        assertEquals("(2 3 4)", list.insertInOrder(3).toString());
+        assertEquals("(2 4 5)", list.insertInOrder(5).toString());
+    }
+
+    @Test
+    void sortWithDuplicateValues() {
+        FunList list = new Cons(3, new Cons(1, new Cons(3, new Cons(2))));
+        assertEquals("(1 2 3 3)", list.sort().toString());
+    }
 }

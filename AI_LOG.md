@@ -51,12 +51,46 @@ Reason:
 - № 3 – не погоджуюсь. Метод викликається лише з `toString()` та рекурсивно, тому `null` туди не потрапляє.
 
 ## 2. Test Agent
+Tool: Gemini CLI 0.74.1, окрема сесія після `/clear`.
+
 Prompt:
-...
+
+```text
+Працюй як Test Agent.
+
+Проаналізуй @src/main/java та наявні тести в @src/test/java.
+
+Заборонено змінювати production code.
+Не видаляй і не послаблюй наявні тести.
+
+Додай 4 нові JUnit-тести, які перевіряють випадки, що ще не покриті.
+Обов'язково включи:
+- append з Empty;
+- insertInOrder на початок;
+- insertInOrder у середину або кінець;
+- sort для списку з повторюваними значеннями.
+
+Після змін запусти `mvn test`.
+Якщо тест падає, не підганяй тест під код. Спочатку поясни, чи це дефект реалізації або дефект тесту.
+```
+
 Files changed:
-...
+- `src/test/java/ua/edu/sumdu/reengineering/lab3/FunListTest.java` – додано 4 тести:
+  - `appendWithEmptyShouldReturnOriginal`;
+  - `insertInOrderAtBeginning`;
+  - `insertInOrderAtMiddleOrEnd`;
+  - `sortWithDuplicateValues`.
+
+Наявні тести та production code не змінено, що підтверджує `git diff`.
+
 Test result:
-...
+
+```text
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+Перевірка корисності тестів: у копію коду навмисно внесено помилки. Втрату повторюваних значень під час вставки попередні 8 тестів не виявляли, а новий `sortWithDuplicateValues` виявляє.
 
 ## 3. Documentation Agent
 Prompt:
