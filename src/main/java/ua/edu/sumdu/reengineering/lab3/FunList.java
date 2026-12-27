@@ -62,7 +62,7 @@ public abstract sealed class FunList permits Empty, Cons {
      * результату не гарантується.
      *
      * @param value значення, яке потрібно вставити
-     * @return новий відсортований список; поточний список не змінюється
+     * @return відсортований список; поточний список не змінюється
      */
     public abstract FunList insertInOrder(int value);
 
