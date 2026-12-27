@@ -40,6 +40,7 @@ mvn javadoc:javadoc
 Під час розробки використовувалися такі ролі Gemini CLI:
 - **Code Review Agent**: аналіз коду без внесення змін;
 - **Test Agent**: створення 4 додаткових тестів;
-- **Documentation Agent**: перевірка та вдосконалення Javadoc і README.md.
+- **Documentation Agent**: перевірка та вдосконалення Javadoc і README.md;
+- **Verification Agent**: перевірка збірки, тестів, Javadoc і вмісту репозиторію.
 
 Код і тести, згенеровані AI, перевіряються автоматичними тестами та студентом.
