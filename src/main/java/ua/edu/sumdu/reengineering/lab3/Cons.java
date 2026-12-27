@@ -53,6 +53,9 @@ public final class Cons extends FunList {
     @Override
     public FunList append(FunList other) {
         Objects.requireNonNull(other, "other");
+        if (other.isEmpty()) {
+            return this;
+        }
         return new Cons(head, tail.append(other));
     }
 
